@@ -1,0 +1,49 @@
+# RESQ changes
+
+Imported the local ZIP. Its other files are unchanged. Generated logs, ignored runtime evidence and the private .winlibs OpenCV wheel are excluded from source inventory.
+
+- `.vscode/tasks.json` — Launch, viewer, scene selection and verify tasks.
+- `irbid_agent.py` — Reusable zone frames, scenario status, local escalation approval check and imported timing.
+- `resq_events.py` — Compatibility alias to archive choreography.
+- `irbid_sensor_world.py` — Separate three-zone fast profile and original single-camera defaults.
+- `boxed_irbid/irbid_multi.sdf` — Generated 3-camera Irbid sensor profile.
+- `irbid_worker.py` — Latest-only RGB buffers and binary frame transport.
+- `irbid_ros.py` — Per-zone ROS image and calibration publishers, binary reader and original services.
+- `check_irbid_ros.py` — Optional --multi topic frequency tests.
+- `setup_resq.bat` — Isolated domain, partition, runtime and codec.
+- `run_resq.bat` — Windows launch, attach and test commands.
+- `RESQ_WINDOWS.md` — Operator instructions, limitations and measurements.
+- `RESQ_CHANGES.md` — File inventory.
+- `RESQ_AI_ROS2/tests/check_scenarios.py` — Timeline, escalation pause and congestion fixtures.
+- `RESQ_AI_ROS2/.gitignore` — Exclude project-local wheel and test data.
+- `RESQ_AI_ROS2/resq/tools_service.py` — Require matching human approval audit before test delivery.
+- `RESQ_AI_ROS2/resq/vision.py` — Tuned image cue segmentation and temporal congestion heuristic.
+- `RESQ_AI_ROS2/resq/app.py` — Fuse queue evidence, ENU and scores. Verify current camera cues on approval.
+- `RESQ_AI_ROS2/resq/dashboard.html` — Live rates, entity count, zone events and cue scores.
+- `RESQ_AI_ROS2/resq/departments.html` — Identify sandbox inbox status.
+- `RESQ_AI_ROS2/resq/transport.py` — Restrict HTTP reads to intended resources.
+- `RESQ_AI_ROS2/resq/agent.py` — Queue classification and traffic-unit recommendation.
+- `RESQ_AI_ROS2/resq/store.py` — Read live telemetry sidecar.
+- `RESQ_AI_ROS2/simulation/scenario.py` — Shared Python scenarios and ROS operator commands.
+- `RESQ_AI_ROS2/simulation/camera_node.py` — State subscription, per-zone FPS, configurable sampling and Windows preview handling.
+- `RESQ_AI_ROS2/simulation/worlds/resq_city.sdf` — Regenerated compact demonstration with 30 Hz sensors.
+- `RESQ_AI_ROS2/simulation/make_world.py` — Configurable compact camera rate and resolution.
+- `RESQ_AI_ROS2/run.py` — imported unchanged.
+- `RESQ_AI_ROS2/README.md` — imported unchanged.
+- `RESQ_AI_ROS2/resq/__init__.py` — imported unchanged.
+- `RESQ_AI_ROS2/docs/FALLBACK_REFERENCE.md` — imported unchanged.
+- `RESQ_AI_ROS2/docs/camera_test_results.json` — imported unchanged.
+- `RESQ_AI_ROS2/docs/build_documents.py` — imported unchanged.
+- `RESQ_AI_ROS2/docs/GeomRavage_Phase_Two_Data_Source_Statement.pdf` — imported unchanged.
+- `RESQ_AI_ROS2/docs/test_results.json` — imported unchanged.
+- `RESQ_AI_ROS2/docs/GeomRavage_Phase_Two_Technical_Description.pdf` — imported unchanged.
+- `RESQ_AI_ROS2/docs/SUBMISSION_CHECKLIST.md` — imported unchanged.
+- `RESQ_AI_ROS2/docs/COMMISSIONING.md` — imported unchanged.
+- `RESQ_AI_ROS2/simulation/start_all.sh` — imported unchanged.
+- `RESQ_AI_ROS2/simulation/inspect_clip.py` — imported unchanged.
+- `RESQ_AI_ROS2/simulation/start_gazebo.sh` — imported unchanged.
+- `RESQ_AI_ROS2/simulation/bridge.sh` — imported unchanged.
+- `RESQ_AI_ROS2/tests/check_camera.py` — imported unchanged.
+- `RESQ_AI_ROS2/tests/check.py` — imported unchanged.
+- `RESQ_AI_ROS2/requirements.txt` — imported unchanged.
+- `RESQ_AI_ROS2/data/network.json` — imported unchanged.

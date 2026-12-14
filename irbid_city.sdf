@@ -10,8 +10,8 @@
     <plugin name="gz::sim::systems::UserCommands" filename="gz-sim-user-commands-system" />
     <plugin name="gz::sim::systems::SceneBroadcaster" filename="gz-sim-scene-broadcaster-system" />
     <scene>
-      <ambient>0.65 0.71 0.80 1</ambient>
-      <background>0.49 0.69 0.89 1</background>
+      <ambient>0.53 0.53 0.56 1</ambient>
+      <background>0.69 0.79 0.88 1</background>
       <shadows>true</shadows>
       <grid>false</grid>
     </scene>
@@ -26,13 +26,26 @@
     <light name="sun" type="directional">
       <pose>0 0 500 0 0 0</pose>
       <cast_shadows>true</cast_shadows>
-      <diffuse>1 0.94 0.83 1</diffuse>
+      <diffuse>0.94 0.88 0.77 1</diffuse>
       <specular>0.22 0.22 0.20 1</specular>
-      <direction>0.47 0.39 -0.79</direction>
+      <direction>0.47 0.32 -0.82</direction>
     </light>
     <model name="terrain">
       <static>true</static>
       <link name="body">
+        <visual name="ground">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>2600 1800</size>
+            </plane>
+          </geometry>
+          <material>
+            <ambient>0.59 0.53 0.44 1</ambient>
+            <diffuse>0.59 0.53 0.44 1</diffuse>
+            <specular>0.02 0.02 0.02 1</specular>
+          </material>
+        </visual>
         <collision name="ground">
           <geometry>
             <plane>
@@ -41,26 +54,6 @@
             </plane>
           </geometry>
         </collision>
-        <visual name="soil">
-          <geometry>
-            <mesh>
-              <uri>irbid_meshes/soil.obj</uri>
-              <scale>1 1 1</scale>
-            </mesh>
-          </geometry>
-          <material>
-            <ambient>0.52 0.45 0.35 1</ambient>
-            <diffuse>0.52 0.45 0.35 1</diffuse>
-            <emissive>0.0624 0.0540 0.0420 1</emissive>
-            <specular>0.02 0.02 0.02 1</specular>
-            <pbr>
-              <metal>
-                <metalness>0</metalness>
-                <roughness>0.88</roughness>
-              </metal>
-            </pbr>
-          </material>
-        </visual>
       </link>
     </model>
     <model name="roads">
@@ -70,148 +63,67 @@
           <geometry>
             <mesh>
               <uri>irbid_meshes/avenue.obj</uri>
-              <scale>1 1 1</scale>
             </mesh>
           </geometry>
           <material>
             <ambient>0.16 0.16 0.16 1</ambient>
             <diffuse>0.16 0.16 0.16 1</diffuse>
-            <emissive>0.0192 0.0192 0.0192 1</emissive>
             <specular>0.02 0.02 0.02 1</specular>
-            <pbr>
-              <metal>
-                <metalness>0</metalness>
-                <roughness>0.95</roughness>
-              </metal>
-            </pbr>
-          </material>
-        </visual>
-        <visual name="curb">
-          <geometry>
-            <mesh>
-              <uri>irbid_meshes/curb.obj</uri>
-              <scale>1 1 1</scale>
-            </mesh>
-          </geometry>
-          <material>
-            <ambient>0.82 0.77 0.67 1</ambient>
-            <diffuse>0.82 0.77 0.67 1</diffuse>
-            <emissive>0.0984 0.0924 0.0804 1</emissive>
-            <specular>0.02 0.02 0.02 1</specular>
-            <pbr>
-              <metal>
-                <metalness>0</metalness>
-                <roughness>0.81</roughness>
-              </metal>
-            </pbr>
           </material>
         </visual>
         <visual name="lane">
           <geometry>
             <mesh>
               <uri>irbid_meshes/lane.obj</uri>
-              <scale>1 1 1</scale>
             </mesh>
           </geometry>
           <material>
             <ambient>0.29 0.28 0.26 1</ambient>
             <diffuse>0.29 0.28 0.26 1</diffuse>
-            <emissive>0.0348 0.0336 0.0312 1</emissive>
             <specular>0.02 0.02 0.02 1</specular>
-            <pbr>
-              <metal>
-                <metalness>0</metalness>
-                <roughness>0.95</roughness>
-              </metal>
-            </pbr>
           </material>
         </visual>
         <visual name="markings">
           <geometry>
             <mesh>
               <uri>irbid_meshes/markings.obj</uri>
-              <scale>1 1 1</scale>
             </mesh>
           </geometry>
           <material>
             <ambient>0.73 0.68 0.54 1</ambient>
             <diffuse>0.73 0.68 0.54 1</diffuse>
-            <emissive>0.0876 0.0816 0.0648 1</emissive>
             <specular>0.02 0.02 0.02 1</specular>
-            <pbr>
-              <metal>
-                <metalness>0</metalness>
-                <roughness>0.68</roughness>
-              </metal>
-            </pbr>
           </material>
         </visual>
         <visual name="path">
           <geometry>
             <mesh>
               <uri>irbid_meshes/path.obj</uri>
-              <scale>1 1 1</scale>
             </mesh>
           </geometry>
           <material>
             <ambient>0.55 0.49 0.39 1</ambient>
             <diffuse>0.55 0.49 0.39 1</diffuse>
-            <emissive>0.0660 0.0588 0.0468 1</emissive>
             <specular>0.02 0.02 0.02 1</specular>
-            <pbr>
-              <metal>
-                <metalness>0</metalness>
-                <roughness>0.95</roughness>
-              </metal>
-            </pbr>
           </material>
         </visual>
         <collision name="road_collision">
           <geometry>
             <mesh>
               <uri>irbid_meshes/road_collision.obj</uri>
-              <scale>1 1 1</scale>
             </mesh>
           </geometry>
         </collision>
-        <visual name="sidewalk">
-          <geometry>
-            <mesh>
-              <uri>irbid_meshes/sidewalk.obj</uri>
-              <scale>1 1 1</scale>
-            </mesh>
-          </geometry>
-          <material>
-            <ambient>0.68 0.61 0.50 1</ambient>
-            <diffuse>0.68 0.61 0.50 1</diffuse>
-            <emissive>0.0816 0.0732 0.0600 1</emissive>
-            <specular>0.02 0.02 0.02 1</specular>
-            <pbr>
-              <metal>
-                <metalness>0</metalness>
-                <roughness>0.86</roughness>
-              </metal>
-            </pbr>
-          </material>
-        </visual>
         <visual name="street">
           <geometry>
             <mesh>
               <uri>irbid_meshes/street.obj</uri>
-              <scale>1 1 1</scale>
             </mesh>
           </geometry>
           <material>
             <ambient>0.23 0.23 0.22 1</ambient>
             <diffuse>0.23 0.23 0.22 1</diffuse>
-            <emissive>0.0276 0.0276 0.0264 1</emissive>
             <specular>0.02 0.02 0.02 1</specular>
-            <pbr>
-              <metal>
-                <metalness>0</metalness>
-                <roughness>0.95</roughness>
-              </metal>
-            </pbr>
           </material>
         </visual>
       </link>
@@ -223,7 +135,6 @@
           <geometry>
             <mesh>
               <uri>irbid_meshes/building_collision.obj</uri>
-              <scale>1 1 1</scale>
             </mesh>
           </geometry>
         </collision>
@@ -231,240 +142,132 @@
           <geometry>
             <mesh>
               <uri>irbid_meshes/commercial_0.obj</uri>
-              <scale>1 1 1</scale>
             </mesh>
           </geometry>
           <material>
             <ambient>0.64 0.64 0.62 1</ambient>
             <diffuse>0.64 0.64 0.62 1</diffuse>
-            <emissive>0.0768 0.0768 0.0744 1</emissive>
             <specular>0.02 0.02 0.02 1</specular>
-            <pbr>
-              <metal>
-                <metalness>0</metalness>
-                <roughness>0.63</roughness>
-              </metal>
-            </pbr>
           </material>
         </visual>
         <visual name="commercial_2">
           <geometry>
             <mesh>
               <uri>irbid_meshes/commercial_2.obj</uri>
-              <scale>1 1 1</scale>
             </mesh>
           </geometry>
           <material>
             <ambient>0.67 0.63 0.57 1</ambient>
             <diffuse>0.67 0.63 0.57 1</diffuse>
-            <emissive>0.0804 0.0756 0.0684 1</emissive>
             <specular>0.02 0.02 0.02 1</specular>
-            <pbr>
-              <metal>
-                <metalness>0</metalness>
-                <roughness>0.63</roughness>
-              </metal>
-            </pbr>
           </material>
         </visual>
         <visual name="institutional_0">
           <geometry>
             <mesh>
               <uri>irbid_meshes/institutional_0.obj</uri>
-              <scale>1 1 1</scale>
             </mesh>
           </geometry>
           <material>
             <ambient>0.74 0.73 0.64 1</ambient>
             <diffuse>0.74 0.73 0.64 1</diffuse>
-            <emissive>0.0888 0.0876 0.0768 1</emissive>
             <specular>0.02 0.02 0.02 1</specular>
-            <pbr>
-              <metal>
-                <metalness>0</metalness>
-                <roughness>0.88</roughness>
-              </metal>
-            </pbr>
           </material>
         </visual>
         <visual name="institutional_1">
           <geometry>
             <mesh>
               <uri>irbid_meshes/institutional_1.obj</uri>
-              <scale>1 1 1</scale>
             </mesh>
           </geometry>
           <material>
             <ambient>0.83 0.79 0.68 1</ambient>
             <diffuse>0.83 0.79 0.68 1</diffuse>
-            <emissive>0.0996 0.0948 0.0816 1</emissive>
             <specular>0.02 0.02 0.02 1</specular>
-            <pbr>
-              <metal>
-                <metalness>0</metalness>
-                <roughness>0.88</roughness>
-              </metal>
-            </pbr>
           </material>
         </visual>
         <visual name="institutional_2">
           <geometry>
             <mesh>
               <uri>irbid_meshes/institutional_2.obj</uri>
-              <scale>1 1 1</scale>
             </mesh>
           </geometry>
           <material>
             <ambient>0.68 0.66 0.57 1</ambient>
             <diffuse>0.68 0.66 0.57 1</diffuse>
-            <emissive>0.0816 0.0792 0.0684 1</emissive>
             <specular>0.02 0.02 0.02 1</specular>
-            <pbr>
-              <metal>
-                <metalness>0</metalness>
-                <roughness>0.88</roughness>
-              </metal>
-            </pbr>
           </material>
         </visual>
         <visual name="residential_0">
           <geometry>
             <mesh>
               <uri>irbid_meshes/residential_0.obj</uri>
-              <scale>1 1 1</scale>
             </mesh>
           </geometry>
           <material>
             <ambient>0.72 0.64 0.53 1</ambient>
             <diffuse>0.72 0.64 0.53 1</diffuse>
-            <emissive>0.0864 0.0768 0.0636 1</emissive>
             <specular>0.02 0.02 0.02 1</specular>
-            <pbr>
-              <metal>
-                <metalness>0</metalness>
-                <roughness>0.88</roughness>
-              </metal>
-            </pbr>
           </material>
         </visual>
         <visual name="residential_1">
           <geometry>
             <mesh>
               <uri>irbid_meshes/residential_1.obj</uri>
-              <scale>1 1 1</scale>
             </mesh>
           </geometry>
           <material>
             <ambient>0.81 0.74 0.63 1</ambient>
             <diffuse>0.81 0.74 0.63 1</diffuse>
-            <emissive>0.0972 0.0888 0.0756 1</emissive>
             <specular>0.02 0.02 0.02 1</specular>
-            <pbr>
-              <metal>
-                <metalness>0</metalness>
-                <roughness>0.88</roughness>
-              </metal>
-            </pbr>
           </material>
         </visual>
         <visual name="residential_2">
           <geometry>
             <mesh>
               <uri>irbid_meshes/residential_2.obj</uri>
-              <scale>1 1 1</scale>
             </mesh>
           </geometry>
           <material>
             <ambient>0.67 0.56 0.44 1</ambient>
             <diffuse>0.67 0.56 0.44 1</diffuse>
-            <emissive>0.0804 0.0672 0.0528 1</emissive>
             <specular>0.02 0.02 0.02 1</specular>
-            <pbr>
-              <metal>
-                <metalness>0</metalness>
-                <roughness>0.88</roughness>
-              </metal>
-            </pbr>
           </material>
         </visual>
         <visual name="roof_0">
           <geometry>
             <mesh>
               <uri>irbid_meshes/roof_0.obj</uri>
-              <scale>1 1 1</scale>
             </mesh>
           </geometry>
           <material>
             <ambient>0.62 0.57 0.50 1</ambient>
             <diffuse>0.62 0.57 0.50 1</diffuse>
-            <emissive>0.0744 0.0684 0.0600 1</emissive>
             <specular>0.02 0.02 0.02 1</specular>
-            <pbr>
-              <metal>
-                <metalness>0</metalness>
-                <roughness>0.76</roughness>
-              </metal>
-            </pbr>
           </material>
         </visual>
         <visual name="roof_1">
           <geometry>
             <mesh>
               <uri>irbid_meshes/roof_1.obj</uri>
-              <scale>1 1 1</scale>
             </mesh>
           </geometry>
           <material>
             <ambient>0.74 0.69 0.61 1</ambient>
             <diffuse>0.74 0.69 0.61 1</diffuse>
-            <emissive>0.0888 0.0828 0.0732 1</emissive>
             <specular>0.02 0.02 0.02 1</specular>
-            <pbr>
-              <metal>
-                <metalness>0</metalness>
-                <roughness>0.76</roughness>
-              </metal>
-            </pbr>
           </material>
         </visual>
         <visual name="roof_2">
           <geometry>
             <mesh>
               <uri>irbid_meshes/roof_2.obj</uri>
-              <scale>1 1 1</scale>
             </mesh>
           </geometry>
           <material>
             <ambient>0.58 0.53 0.47 1</ambient>
             <diffuse>0.58 0.53 0.47 1</diffuse>
-            <emissive>0.0696 0.0636 0.0564 1</emissive>
             <specular>0.02 0.02 0.02 1</specular>
-            <pbr>
-              <metal>
-                <metalness>0</metalness>
-                <roughness>0.76</roughness>
-              </metal>
-            </pbr>
-          </material>
-        </visual>
-        <visual name="windows">
-          <geometry>
-            <mesh>
-              <uri>irbid_meshes/windows.obj</uri>
-              <scale>1 1 1</scale>
-            </mesh>
-          </geometry>
-          <material>
-            <ambient>0.12 0.20 0.26 1</ambient>
-            <diffuse>0.12 0.20 0.26 1</diffuse>
-            <emissive>0.0144 0.0240 0.0312 1</emissive>
-            <specular>0.02 0.02 0.02 1</specular>
-            <pbr>
-              <metal>
-                <metalness>0</metalness>
-                <roughness>0.29</roughness>
-              </metal>
-            </pbr>
           </material>
         </visual>
       </link>
@@ -476,120 +279,79 @@
           <geometry>
             <mesh>
               <uri>irbid_meshes/canopy_0.obj</uri>
-              <scale>1 1 1</scale>
             </mesh>
           </geometry>
           <material>
             <ambient>0.26 0.37 0.19 1</ambient>
             <diffuse>0.26 0.37 0.19 1</diffuse>
-            <emissive>0.0312 0.0444 0.0228 1</emissive>
             <specular>0.02 0.02 0.02 1</specular>
-            <pbr>
-              <metal>
-                <metalness>0</metalness>
-                <roughness>0.92</roughness>
-              </metal>
-            </pbr>
           </material>
         </visual>
         <visual name="canopy_1">
           <geometry>
             <mesh>
               <uri>irbid_meshes/canopy_1.obj</uri>
-              <scale>1 1 1</scale>
             </mesh>
           </geometry>
           <material>
             <ambient>0.35 0.43 0.23 1</ambient>
             <diffuse>0.35 0.43 0.23 1</diffuse>
-            <emissive>0.0420 0.0516 0.0276 1</emissive>
             <specular>0.02 0.02 0.02 1</specular>
-            <pbr>
-              <metal>
-                <metalness>0</metalness>
-                <roughness>0.92</roughness>
-              </metal>
-            </pbr>
           </material>
         </visual>
         <visual name="canopy_2">
           <geometry>
             <mesh>
               <uri>irbid_meshes/canopy_2.obj</uri>
-              <scale>1 1 1</scale>
             </mesh>
           </geometry>
           <material>
             <ambient>0.28 0.34 0.19 1</ambient>
             <diffuse>0.28 0.34 0.19 1</diffuse>
-            <emissive>0.0336 0.0408 0.0228 1</emissive>
             <specular>0.02 0.02 0.02 1</specular>
-            <pbr>
-              <metal>
-                <metalness>0</metalness>
-                <roughness>0.92</roughness>
-              </metal>
-            </pbr>
           </material>
         </visual>
         <visual name="grass">
           <geometry>
             <mesh>
               <uri>irbid_meshes/grass.obj</uri>
-              <scale>1 1 1</scale>
             </mesh>
           </geometry>
           <material>
-            <ambient>0.36 0.51 0.20 1</ambient>
-            <diffuse>0.36 0.51 0.20 1</diffuse>
-            <emissive>0.0432 0.0612 0.0240 1</emissive>
+            <ambient>0.43 0.49 0.29 1</ambient>
+            <diffuse>0.43 0.49 0.29 1</diffuse>
             <specular>0.02 0.02 0.02 1</specular>
-            <pbr>
-              <metal>
-                <metalness>0</metalness>
-                <roughness>0.97</roughness>
-              </metal>
-            </pbr>
           </material>
         </visual>
+        <collision name="green_collision">
+          <geometry>
+            <mesh>
+              <uri>irbid_meshes/green_collision.obj</uri>
+            </mesh>
+          </geometry>
+        </collision>
         <visual name="trunks">
           <geometry>
             <mesh>
               <uri>irbid_meshes/trunks.obj</uri>
-              <scale>1 1 1</scale>
             </mesh>
           </geometry>
           <material>
             <ambient>0.30 0.22 0.15 1</ambient>
             <diffuse>0.30 0.22 0.15 1</diffuse>
-            <emissive>0.0360 0.0264 0.0180 1</emissive>
             <specular>0.02 0.02 0.02 1</specular>
-            <pbr>
-              <metal>
-                <metalness>0</metalness>
-                <roughness>0.88</roughness>
-              </metal>
-            </pbr>
           </material>
         </visual>
         <visual name="wood">
           <geometry>
             <mesh>
               <uri>irbid_meshes/wood.obj</uri>
-              <scale>1 1 1</scale>
             </mesh>
           </geometry>
           <material>
-            <ambient>0.23 0.36 0.13 1</ambient>
-            <diffuse>0.23 0.36 0.13 1</diffuse>
-            <emissive>0.0276 0.0432 0.0156 1</emissive>
+            <ambient>0.33 0.40 0.22 1</ambient>
+            <diffuse>0.33 0.40 0.22 1</diffuse>
             <specular>0.02 0.02 0.02 1</specular>
-            <pbr>
-              <metal>
-                <metalness>0</metalness>
-                <roughness>0.88</roughness>
-              </metal>
-            </pbr>
           </material>
         </visual>
       </link>
@@ -603,13 +365,8 @@
         </gz-gui>
         <engine>ogre2</engine>
         <scene>scene</scene>
-        <ambient_light>0.65 0.71 0.80</ambient_light>
-        <background_color>0.49 0.69 0.89</background_color>
-        <camera_clip>
-          <near>0.3</near>
-          <far>5000</far>
-        </camera_clip>
-        <horizontal_fov>68</horizontal_fov>
+        <ambient_light>0.53 0.53 0.56</ambient_light>
+        <background_color>0.69 0.79 0.88</background_color>
         <camera_pose>0 -260 260 0 0.78539816 1.57079633</camera_pose>
         <view_controller>orbit</view_controller>
       </plugin>
@@ -631,6 +388,15 @@
           <property key="height" type="double">5</property>
         </gz-gui>
       </plugin>
+      <plugin filename="KeyPublisher" name="Keyboard Input">
+        <gz-gui>
+          <property key="state" type="string">floating</property>
+          <property key="showTitleBar" type="bool">false</property>
+          <property key="resizable" type="bool">false</property>
+          <property key="width" type="double">5</property>
+          <property key="height" type="double">5</property>
+        </gz-gui>
+      </plugin>
       <plugin filename="CameraTracking" name="Camera Pose Control">
         <gz-gui>
           <property key="state" type="string">floating</property>
@@ -639,6 +405,33 @@
           <property key="width" type="double">5</property>
           <property key="height" type="double">5</property>
         </gz-gui>
+      </plugin>
+      <plugin filename="WorldControl" name="World Control">
+        <gz-gui>
+          <property key="state" type="string">floating</property>
+          <property key="showTitleBar" type="bool">false</property>
+          <property key="resizable" type="bool">false</property>
+          <anchors target="3D View">
+            <line own="left" target="left" />
+            <line own="bottom" target="bottom" />
+          </anchors>
+        </gz-gui>
+        <play_pause>true</play_pause>
+        <step>true</step>
+        <start_paused>true</start_paused>
+        <use_event>true</use_event>
+      </plugin>
+      <plugin filename="WorldStats" name="World Stats">
+        <gz-gui>
+          <property key="state" type="string">floating</property>
+          <property key="showTitleBar" type="bool">false</property>
+          <property key="resizable" type="bool">false</property>
+          <anchors target="3D View">
+            <line own="right" target="right" />
+            <line own="bottom" target="bottom" />
+          </anchors>
+        </gz-gui>
+        <real_time_factor>true</real_time_factor>
       </plugin>
     </gui>
   </world>
