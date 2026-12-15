@@ -1,0 +1,9 @@
+**/.git
+**/.venv
+**/.pixi
+**/.winlibs
+**/__pycache__
+**/runtime
+**/*.sqlite
+**/*.webm
+**/*.pyc

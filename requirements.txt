@@ -1,0 +1,3 @@
+# Offline agent / website only (native ROS mode uses its matching system Python and NumPy).
+numpy>=1.26,<3
+opencv-python-headless==4.11.0.86

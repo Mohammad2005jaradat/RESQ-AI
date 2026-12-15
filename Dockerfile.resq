@@ -1,0 +1,9 @@
+FROM ros:jazzy-ros-base
+SHELL ["/bin/bash","-c"]
+RUN apt-get update && apt-get install -y --no-install-recommends ros-jazzy-ros-gz python3-opencv python3-numpy curl libgl1-mesa-dri libegl1 && rm -rf /var/lib/apt/lists/*
+WORKDIR /opt/resq
+COPY resq_final/ /opt/resq/resq_final/
+COPY run_final.sh /opt/resq/run_final.sh
+ENV RESQ_BIND=0.0.0.0 RESQ_HEADLESS=1 RESQ_RUNTIME=/var/lib/resq ROS_DOMAIN_ID=43
+EXPOSE 8765
+ENTRYPOINT ["/bin/bash","/opt/resq/run_final.sh"]

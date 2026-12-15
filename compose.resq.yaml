@@ -1,0 +1,18 @@
+services:
+  resq:
+    build:
+      context: .
+      dockerfile: Dockerfile.resq
+    ports:
+      - "127.0.0.1:8765:8765"
+    volumes:
+      - resq-runtime:/var/lib/resq
+    init: true
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8765/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 45s
+volumes:
+  resq-runtime:

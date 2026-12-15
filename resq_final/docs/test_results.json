@@ -1,0 +1,117 @@
+{
+  "check": {
+    "integration_passed": 19,
+    "checks": [
+      "Collision P2, medical + traffic + towing",
+      "No delivery before human approval",
+      "Direct tool bypass rejected",
+      "Edit creates new revision; stale approval rejected",
+      "Approved requests persisted",
+      "Duplicate dispatch prevented",
+      "Acknowledgement persisted",
+      "P1 escalation with same incident and fresh approval",
+      "Escalation sends five linked requests",
+      "Unavailable unit triggers replacement and approval",
+      "Reject prevents sending",
+      "Human closure releases assigned units",
+      "normal is review only",
+      "steam is review only",
+      "Review goal changes action plan",
+      "Invalid zone rejected",
+      "Invalid goal rejected",
+      "Novel fire input yields computed routes",
+      "Tool outage fails closed"
+    ],
+    "synthetic_priority_correct": 30,
+    "emergencies_detected": 20,
+    "emergency_cases": 20,
+    "false_emergency_flags": 0,
+    "nonemergency_cases": 10,
+    "service_agreement": 20,
+    "median_detection_seconds": 0.07
+  },
+  "check_camera": {
+    "passed": 17,
+    "checks": [
+      "Normal observation does not create incident",
+      "Camera collision creates P2",
+      "Repeat evidence does not create new revision",
+      "No department messages before human approval",
+      "Approved camera plan reaches independent inbox",
+      "New fire triggers P1 on same incident",
+      "Fresh approval necessary; stale approval rejected",
+      "Approved escalation reaches five departments",
+      "Camera resource replan retains source and clip",
+      "Rejection does not dispatch",
+      "Persistent hazard after closure does not reopen",
+      "Independent shop fire requests fire, rescue, medical",
+      "Steam requires review without dispatch",
+      "Rollover cue produces P1 rescue plan",
+      "Multiple zones prioritized P1",
+      "Department web console served",
+      "Invalid camera file path rejected"
+    ],
+    "scope": "2D proxy images through Gazebo-profile detector; ROS 2/Gazebo not run"
+  },
+  "check_approval": {
+    "passed": 10,
+    "checks": [
+      "Explicit confirmation required",
+      "No messages before confirmation",
+      "Approved status alone cannot authorize dispatch",
+      "Stale camera blocks approval",
+      "Fresh but normal evidence blocks outdated plan",
+      "Delayed capture discarded",
+      "Fresh confirmed proposal dispatches",
+      "Replay cannot dispatch twice",
+      "Escalation creates new pending revision",
+      "Old confirmation cannot approve escalation"
+    ],
+    "scope": "Proxy image test, local HTTP and SQLite only"
+  },
+  "workflow": {
+    "passed": 26,
+    "checks": [
+      "Live mode rejects synthetic label injection",
+      "Scenario blocked when controller disconnected",
+      "Scene selection requires a fresh camera",
+      "Website enqueues scene only; no agent incident generated",
+      "Pixel evidence creates P2 + medical/traffic/tow",
+      "No response before approval",
+      "Human adds department and real route candidate; new revision",
+      "Old approval fails after human edit",
+      "Edited department plan delivered after approval",
+      "No automatic response when hold selected",
+      "Fire evidence escalates same ID and requires fresh approval",
+      "Stale P2 approval cannot authorize new fire response",
+      "Human removal accepted but incomplete hazard response blocked",
+      "Approval starts response lifecycle",
+      "Cannot close incident before simulated work completes",
+      "Expected stage arrive",
+      "Expected stage secure",
+      "Expected stage suppress",
+      "Expected stage rescue",
+      "Expected stage tow",
+      "Expected stage depart",
+      "Stage acknowledgements advance to ready-to-close, not auto-close",
+      "Completed department status persisted",
+      "Human closure releases units",
+      "Actual website and department page served",
+      "Failed simulator acknowledgement halts response and blocks closure"
+    ],
+    "scope": "Local HTTP/SQLite and generated proxy frames; test controller acknowledgements, not Gazebo"
+  },
+  "stage_contract": {
+    "passed": 8,
+    "scope": "spy adapter, no Gazebo execution"
+  },
+  "static_checks": {
+    "python_compile": "passed",
+    "dashboard_javascript_syntax": "passed",
+    "shell_syntax": "passed",
+    "compact_sdf_xml": "passed",
+    "browser_navigation": "blocked by environment policy",
+    "native_windows_ros_gazebo": "not run",
+    "docker_build": "not run"
+  }
+}

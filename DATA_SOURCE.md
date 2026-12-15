@@ -1,0 +1,13 @@
+# Data source statement | RESQ AI
+**Team:** GeomRavage | **Track:** Emergency & Crisis Management
+
+**Portal category:** Team-generated synthetic data (بيانات مصطنعة ولّدها الفريق).
+
+**Text to paste into the portal (English):**
+
+The prototype uses team-generated synthetic emergency scenes in ROS 2 / Gazebo, with three simulated camera zones, ten fictional emergency units across five departments, a five-node/six-edge fictional routing graph, and ten simulator commands covering collisions, vehicle fire, shop fire, rollover, steam, normal traffic, concurrent incidents, escalation and scene reset. The offline evaluation uses 30 generated clips; live camera windows and incident records are produced at runtime, so their total size depends on the demonstration. No real CCTV footage, identifiable people, licence plates, patient records or real emergency messages are used. The original Irbid profile also uses publicly sourced geographic background (OpenStreetMap, Microsoft Global ML Building Footprints, modified Copernicus Sentinel and elevation data), not real emergency or personal records. The compact world is entirely procedural. All response actors, IDs, routes/ETAs and department deliveries are synthetic test data.
+
+**Additional source and privacy notes**
+- Original Irbid map attribution: keep `BOXED_IRBID.md`, associated license and attribution notices. Its source notes identify OSM contributors (ODbL), Microsoft Global ML Building Footprints (Jordan, February 2026 release), modified Copernicus Sentinel-2 L2A imagery (28 September 2025), and Copernicus GLO-30 elevation data. Do not redistribute imagery outside the applicable terms. Official aggregate statistics in Phase One are supporting evidence only and not model training data.
+- The original map archive could not be downloaded during development. Before submitting, verify that raw OSM XML does not contain contributor `user` / `uid` fields or personal-address content not needed by the simulation. `python privacy_check.py` reports counts without exposing values. Review/remove unnecessary raw personal metadata in accordance with applicable licensing; do not remove source attribution. If using a custom raster, confirm permission and update the statement. This declaration covers the newly added synthetic operational data; it is not a blanket certification of uninspected original assets.
+- No account names, real patient identities, phone numbers, license plates or live emergency feeds are required. Runtime images, SQLite, logs, credentials and test clips are excluded by default. Use local fictional data only. Keep only relevant synthetic artifacts in the submission.
